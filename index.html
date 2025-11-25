@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autobuses ADELAS - Rutas Orizaba</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo de Autobuses ADELAS">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#empresa">Empresa</a></li>
+                <li><a href="#rutas">Rutas y Mapa</a></li>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="empresa" class="hero">
+        <div class="hero-content">
+            <h1>Autobuses ADELAS</h1>
+            <p>Tu compañero de confianza en cada viaje. Conectando comunidades con seguridad, comodidad y puntualidad.</p>
+            <button class="btn-principal" onclick="location.href='#rutas'">Ver Rutas y Mapa</button>
+        </div>
+    </section>
+
+    <section id="adelas-info" class="info-section">
+        <h2>Nuestra Flota y Compromiso</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <img src="Autobus.jpg" alt="Autobús moderno ADELAS">
+                <h3>Autobuses Modernos</h3>
+                <p>Unidades equipadas con aire acondicionado y asientos cómodos para su viaje.</p>
+            </div>
+            <div class="info-card">
+                <img src="Fachada.png" alt="Fachada de la central de ADELAS">
+                <h3>Más de 50 años de Historia</h3>
+                <p>Sirviendo a la Sierra de Zongolica con experiencia y el mejor servicio.</p>
+            </div>
+        </div>
+        <p class="company-mision">"Nuestro compromiso es llevarte a tu destino de forma puntual y segura, respetando las rutas vitales de nuestra región."</p>
+    </section>
+    
+    <section id="rutas" class="mapa-container">
+        <h2>Mapa Interactivo de Rutas</h2>
+        <p class="map-subtitle">Activa o desactiva las líneas para simplificar tu vista.</p>
+        
+        <div id="map-controls">
+            <label>
+                <input type="checkbox" id="filtro-amarilla" checked> 
+                Línea Amarilla (Zongolica)
+            </label>
+            <label>
+                <input type="checkbox" id="filtro-turquesa" checked> 
+                Línea Turquesa (Tehuipango)
+            </label>
+        </div>
+
+        <div id="map" style="height: 500px; border-radius: 15px;">
+        </div>
+    </section>
+
+    <section id="horarios" class="horarios-section" style="padding: 4rem 1rem; text-align: center;">
+        <h2>Horarios por Destino y Día</h2>
+        <p class="section-subtitle">Consulta los horarios del **Servicio Ordinario** para las rutas principales.</p>
+        
+        <div class="ruta-info-grid">
+
+            <div class="ruta-card ruta-zongolica">
+                <h3>Ruta 1: Orizaba ➡️ Zongolica</h3>
+                <p class="ruta-color-tag">Línea Amarilla 🟡 | Incluye escala en Tequila | Tarifa Aprox: $65 MXN</p>
+                
+                <div class="accordion">
+
+                    <button class="accordion-header">
+                        Lunes a Viernes (Servicio Ordinario) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead>
+                                <tr><th>Sale Orizaba</th><th>Sale Zongolica</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>05:10 AM</td><td>04:30 AM</td></tr>
+                                <tr><td>06:10 AM</td><td>05:10 AM</td></tr>
+                                <tr><td>07:10 AM</td><td>06:10 AM</td></tr>
+                                <tr><td>08:10 AM</td><td>07:10 AM</td></tr>
+                                <tr><td>09:10 AM</td><td>08:10 AM</td></tr>
+                                <tr><td>10:10 AM</td><td>09:10 AM</td></tr>
+                                <tr><td>11:10 AM</td><td>10:10 AM</td></tr>
+                                <tr><td>12:10 PM</td><td>11:10 AM</td></tr>
+                                <tr><td>01:10 PM</td><td>12:10 PM</td></tr>
+                                <tr><td>02:10 PM</td><td>01:10 PM</td></tr>
+                                <tr><td>03:10 PM</td><td>02:10 PM</td></tr>
+                                <tr><td>04:10 PM</td><td>03:10 PM</td></tr>
+                                <tr><td>05:10 PM</td><td>04:10 PM</td></tr>
+                                <tr><td>06:10 PM</td><td>05:10 PM</td></tr>
+                                <tr><td>07:10 PM</td><td>06:10 PM</td></tr>
+                                <tr><td>08:10 PM</td><td>07:10 PM</td></tr>
+                                <tr><td>09:10 PM</td><td>08:10 PM</td></tr>
+                                <tr><td>10:00 PM</td><td>09:00 PM</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="servicio-tag">Servicios: Ordinario (L-V). **Fuente:** Horario de imagen original.</p>
+                    </div>
+
+                    <button class="accordion-header">
+                        Horarios Sábado <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead>
+                                <tr><th>Sale Orizaba</th><th>Sale Zongolica</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>05:10 AM</td><td>04:30 AM</td></tr>
+                                <tr><td>06:10 AM</td><td>05:10 AM</td></tr>
+                                <tr><td>... Horarios intermedios (cada hora) ...</td><td>... Horarios intermedios (cada hora) ...</td></tr>
+                                <tr><td>08:10 PM</td><td>07:10 PM</td></tr>
+                                <tr><td>09:20 PM</td><td>08:10 PM</td></tr>
+                                <tr><td>10:00 PM</td><td>09:00 PM</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="servicio-tag">Servicios: Ordinario (Sábado). La frecuencia es similar a L-V.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ruta-card ruta-tehuipango">
+                <h3>Ruta 2: Orizaba ➡️ Tehuipango</h3>
+                <p class="ruta-color-tag">Línea Turquesa 🔵 | Incluye escala en Tequila | Tarifa Aprox: $80 MXN</p>
+
+                <div class="accordion">
+
+                    <button class="accordion-header">
+                        Lunes a Viernes <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Sale Orizaba</th><th>Sale Tehuipango</th></tr></thead>
+                            <tbody>
+                                <tr><td>04:30 AM</td><td>04:45 AM</td></tr>
+                                <tr><td>05:30 AM</td><td>05:30 AM</td></tr>
+                                <tr><td>06:22 AM</td><td>05:50 AM</td></tr>
+                                <tr><td>06:40 AM</td><td>06:00 AM</td></tr>
+                                <tr><td>06:50 AM</td><td>06:20 AM</td></tr>
+                                <tr><td>07:25 AM</td><td>06:40 AM</td></tr>
+                                <tr><td>08:05 AM</td><td>07:00 AM</td></tr>
+                                <tr><td>09:05 AM</td><td>07:30 AM</td></tr>
+                                <tr><td>09:50 AM</td><td>08:00 AM</td></tr>
+                                <tr><td>10:30 AM</td><td>08:30 AM</td></tr>
+                                <tr><td>10:55 AM</td><td>09:00 AM</td></tr>
+                                <tr><td>11:25 AM</td><td>09:40 AM</td></tr>
+                                <tr><td>11:55 AM</td><td>10:30 AM</td></tr>
+                                <tr><td>12:40 PM</td><td>11:20 AM</td></tr>
+                                <tr><td>01:30 PM</td><td>12:00 PM</td></tr>
+                                <tr><td>01:55 PM</td><td>12:30 PM</td></tr>
+                                <tr><td>02:40 PM</td><td>01:00 PM</td></tr>
+                                <tr><td>03:30 PM</td><td>01:30 PM</td></tr>
+                                <tr><td>04:17 PM</td><td>02:00 PM</td></tr>
+                                <tr><td>04:40 PM</td><td>02:30 PM</td></tr>
+                                <tr><td>05:15 PM</td><td>03:00 PM</td></tr>
+                                <tr><td>05:50 PM</td><td>03:30 PM</td></tr>
+                                <tr><td>06:30 PM</td><td>03:55 PM</td></tr>
+                                <tr><td>07:05 PM</td><td>04:30 PM</td></tr>
+                                <tr><td>07:55 PM</td><td>05:00 PM</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="servicio-tag">Servicios: Ordinario (L-V). **Fuente:** Horario de imagen original.</p>
+                    </div>
+
+                    <button class="accordion-header">
+                        Horarios Sábado <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Sale Orizaba</th><th>Sale Tehuipango</th></tr></thead>
+                            <tbody>
+                                <tr><td>04:30 AM</td><td>04:00 AM</td></tr>
+                                <tr><td>05:30 AM</td><td>04:45 AM</td></tr>
+                                <tr><td>06:15 AM</td><td>05:30 AM</td></tr>
+                                <tr><td>06:40 AM</td><td>06:00 AM</td></tr>
+                                <tr><td>07:25 AM</td><td>06:30 AM</td></tr>
+                                <tr><td>08:05 AM</td><td>07:00 AM</td></tr>
+                                <tr><td>09:05 AM</td><td>07:30 AM</td></tr>
+                                <tr><td>10:05 AM</td><td>08:00 AM</td></tr>
+                                <tr><td>11:05 AM</td><td>08:30 AM</td></tr>
+                                <tr><td>12:05 PM</td><td>09:00 AM</td></tr>
+                                <tr><td>01:05 PM</td><td>09:40 AM</td></tr>
+                                <tr><td>02:25 PM</td><td>10:30 AM</td></tr>
+                                <tr><td>02:55 PM</td><td>11:00 AM</td></tr>
+                                <tr><td>03:40 PM</td><td>11:50 AM</td></tr>
+                                <tr><td>05:15 PM</td><td>12:30 PM</td></tr>
+                                <tr><td>05:50 PM</td><td>01:00 PM</td></tr>
+                                <tr><td>06:25 PM</td><td>01:45 PM</td></tr>
+                                <tr><td>07:55 PM</td><td>02:20 PM</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="servicio-tag">Servicios: Ordinario (Sábado). **Fuente:** Horario de imagen original.</p>
+                    </div>
+
+                    <button class="accordion-header">
+                        Horarios Domingo <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Sale Orizaba</th><th>Sale Tehuipango</th></tr></thead>
+                            <tbody>
+                                <tr><td>04:30 AM</td><td>05:00 AM</td></tr>
+                                <tr><td>05:30 AM</td><td>06:00 AM</td></tr>
+                                <tr><td>06:40 AM</td><td>06:30 AM</td></tr>
+                                <tr><td>07:15 AM</td><td>07:00 AM</td></tr>
+                                <tr><td>08:05 AM</td><td>07:30 AM</td></tr>
+                                <tr><td>08:50 AM</td><td>08:00 AM</td></tr>
+                                <tr><td>09:30 AM</td><td>08:30 AM</td></tr>
+                                <tr><td>10:15 AM</td><td>09:00 AM</td></tr>
+                                <tr><td>11:05 AM</td><td>10:30 AM</td></tr>
+                                <tr><td>12:05 PM</td><td>11:00 AM</td></tr>
+                                <tr><td>12:30 PM</td><td>11:50 AM</td></tr>
+                                <tr><td>01:30 PM</td><td>12:30 PM</td></tr>
+                                <tr><td>02:55 PM</td><td>01:00 PM</td></tr>
+                                <tr><td>03:40 PM</td><td>01:45 PM</td></tr>
+                                <tr><td>04:55 PM</td><td>02:30 PM</td></tr>
+                                <tr><td>05:40 PM</td><td>03:00 PM</td></tr>
+                                <tr><td>06:25 PM</td><td>03:45 PM</td></tr>
+                                <tr><td>07:55 PM</td><td>04:30 PM</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="servicio-tag">Servicios: Ordinario (Domingo). **Fuente:** Horario de imagen original.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ruta-info-grid">
+            <div class="ruta-card ruta-adicional">
+                <h3>Rutas Secundarias y Servicios Especiales</h3>
+                <p class="ruta-color-tag">Consulta otros destinos y servicios más rápidos/directos.</p>
+                
+                <div class="accordion">
+                    
+                    <button class="accordion-header">
+                        Servicios Rápido y Directo (Orizaba - Zongolica) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Servicio</th><th>Sale Orizaba</th><th>Sale Zongolica</th></tr></thead>
+                            <tbody>
+                                <tr><td rowspan="14">Rápido (L-V)</td><td>05:00 AM</td><td>05:00 AM</td></tr>
+                                <tr><td>05:35 AM</td><td>05:35 AM</td></tr>
+                                <tr><td>06:00 AM</td><td>06:00 AM</td></tr>
+                                <tr><td>06:35 AM</td><td>06:35 AM</td></tr>
+                                <tr><td>07:00 AM</td><td>07:00 AM</td></tr>
+                                <tr><td>07:35 AM</td><td>07:35 AM</td></tr>
+                                <tr><td>08:00 AM</td><td>08:00 AM</td></tr>
+                                <tr><td>08:35 AM</td><td>08:35 AM</td></tr>
+                                <tr><td>09:00 AM</td><td>09:00 AM</td></tr>
+                                <tr><td>09:35 AM</td><td>09:35 AM</td></tr>
+                                <tr><td>10:00 AM</td><td>10:00 AM</td></tr>
+                                <tr><td>10:35 AM</td><td>10:35 AM</td></tr>
+                                <tr><td>11:00 AM</td><td>11:00 AM</td></tr>
+                                <tr><td>11:35 AM</td><td>11:35 AM</td></tr>
+                                <tr><td rowspan="8">Directo (L-V)</td><td>06:20 AM</td><td>06:20 AM</td></tr>
+                                <tr><td>07:20 AM</td><td>07:20 AM</td></tr>
+                                <tr><td>08:20 AM</td><td>08:20 AM</td></tr>
+                                <tr><td>09:20 AM</td><td>09:20 AM</td></tr>
+                                <tr><td>10:20 AM</td><td>10:20 AM</td></tr>
+                                <tr><td>11:20 AM</td><td>11:20 AM</td></tr>
+                                <tr><td>12:20 PM</td><td>12:20 PM</td></tr>
+                                <tr><td>01:20 PM</td><td>01:20 PM</td></tr>
+                                </tbody>
+                        </table>
+                        <p class="servicio-tag">**Nota:** Frecuencias de tarde y fin de semana están disponibles en taquilla. Los horarios mostrados son solo una parte de la jornada completa.</p>
+                    </div>
+
+                    <button class="accordion-header">
+                        Horarios Rutas Secundarias (Lunes a Viernes) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Ruta</th><th>Sale</th><th>Regresa</th></tr></thead>
+                            <tbody>
+                                <tr><td>Orizaba - Cuautlamanca</td><td>06:23, 10:25, 12:25, 13:25</td><td>08:25, 12:15, 15:55, 16:20</td></tr>
+                                <tr><td>Orizaba - Zacamilola</td><td>06:30, 16:40</td><td>08:50, 18:50</td></tr>
+                                <tr><td>Orizaba - Xoxocotla</td><td>14:05, 17:05</td><td>06:10, 17:35</td></tr>
+                                <tr><td>Orizaba - Tehuacán</td><td>15:40</td><td>06:30</td></tr>
+                                <tr><td>Tehuacán - Tequila</td><td>16:15</td><td>06:15</td></tr>
+                                <tr><td>Tehuacán - Tehuipango</td><td>15:15</td><td>06:00</td></tr>
+                                <tr><td>Zongolica - Tehuipango</td><td>06:30, 16:40</td><td>08:50, 18:50</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button class="accordion-header">
+                        Horarios Cumbre de Tequila (Lunes a Viernes) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Sale Orizaba</th><th>Sale Cumbre de Tequila</th></tr></thead>
+                            <tbody>
+                                <tr><td>18:45</td><td>04:40</td></tr>
+                                <tr><td>19:25</td><td>06:10</td></tr>
+                                <tr><td>19:45</td><td>06:40</td></tr>
+                                <tr><td>21:00</td><td>07:10 (sale de Atlanca)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="ruta-card ruta-adicional">
+                <h3>Horarios de Fin de Semana (Especiales)</h3>
+                <p class="ruta-color-tag">Horarios que varían los sábados y domingos.</p>
+                <div class="accordion">
+                    <button class="accordion-header">
+                        Servicios Rápido/Directo (Sábado/Domingo) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Ruta</th><th>Día</th><th>Horario Especial</th></tr></thead>
+                            <tbody>
+                                <tr><td>Orizaba - Zongolica (Rápido)</td><td>Sábado</td><td>20:45</td></tr>
+                                <tr><td>Zongolica - Orizaba (Rápido)</td><td>Sábado</td><td>05:50 (Solo Sábados)</td></tr>
+                                <tr><td>Orizaba - Zongolica (Directo)</td><td>Sábado</td><td>20:30</td></tr>
+                                <tr><td>Orizaba - Zongolica (Ordinario)</td><td>Sábado</td><td>20:15, 21:30</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <button class="accordion-header">
+                        Rutas Secundarias (Sábado y Domingo) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Ruta</th><th>Día</th><th>Sale</th><th>Regresa</th></tr></thead>
+                            <tbody>
+                                <tr><td rowspan="2">Orizaba - Zacamilola</td><td>Sábado</td><td>06:25, 15:50</td><td>08:35, 18:00</td></tr>
+                                <tr><td>Domingo</td><td>06:25, 15:30</td><td>08:35, 18:00</td></tr>
+                                <tr><td>Orizaba - Xoxocotla</td><td>Sábado</td><td>17:30</td><td>06:25</td></tr>
+                                <tr><td>Orizaba - Tehuacán</td><td>Domingo</td><td>15:20</td><td>06:30</td></tr>
+                                <tr><td>Zongolica - Tehuipango</td><td>Sábado</td><td>06:05</td><td>09:20</td></tr>
+                                <tr><td>Zongolica - Tehuipango</td><td>Domingo</td><td>06:25</td><td>09:25</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="accordion-header">
+                        Cumbre de Tequila (Sábado y Domingo) <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="horario-table">
+                            <thead><tr><th>Día</th><th>Sale Orizaba</th><th>Sale Cumbre de Tequila</th></tr></thead>
+                            <tbody>
+                                <tr><td>Sábado</td><td>18:45, 19:45</td><td>06:10, 06:40</td></tr>
+                                <tr><td>Domingo</td><td>18:45, 19:45</td><td>06:10, 06:25</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="company-mision" style="margin-top: 3rem;">**Importante:** Los horarios y tarifas están sujetos a cambios. Consulta siempre en taquilla.</p>
+    </section>
+    
+    <section id="contacto" class="contacto-section" style="padding: 4rem; text-align: center; background-color: #eee;">
+        <h2>Contáctanos o Visítanos</h2>
+        <div class="contacto-grid">
+            
+            <div class="formulario-container">
+                <h3>Envíanos un Mensaje Rápido</h3>
+                <form action="#" method="POST" class="contacto-form">
+                    <input type="text" name="nombre" placeholder="Tu Nombre Completo" required>
+                    <input type="email" name="email" placeholder="Correo Electrónico" required>
+                    <input type="text" name="asunto" placeholder="Asunto del Mensaje">
+                    <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." rows="5" required></textarea>
+                    <button type="submit" class="btn-principal">Enviar Mensaje</button>
+                </form>
+            </div>
+
+            <div class="info-contacto-container">
+                <h3>Información y Taquilla Central</h3>
+                <p><strong><i class="fas fa-map-marker-alt"></i> Dirección Principal:</strong></p>
+                <address>
+                    Terminal de Autobuses ADELAS <br>
+                    Calle Real, #123, Col. Centro <br>
+                    Orizaba, Veracruz, México
+                </address>
+                
+                <p style="margin-top: 20px;"><strong><i class="fas fa-phone"></i> Teléfonos de Contacto:</strong></p>
+                <p>Taquilla: (272) 123-4567</p>
+                <p>Gerencia: (272) 987-6543</p>
+
+                <p style="margin-top: 20px;"><strong><i class="fas fa-envelope"></i> Correo Electrónico:</strong></p>
+                <p>contacto@adelas.com</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+    <script src="script.js"></script>
+
+    <footer>
+        <p class="copyright">© 2025 ADELAS - Autobuses de la Sierra. Todos los derechos reservados.</p>
+        <p class="developer">Diseñado y Desarrollado por Cesar Daniel Enriquez Garces </p>
+    </footer>
+
+</body>
+</html>

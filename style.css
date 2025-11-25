@@ -1,0 +1,508 @@
+/* Reset básico para quitar márgenes feos por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Paleta de Colores (Cambiados a Naranja/Ámbar) */
+:root {
+    --primary-color: #FF8C00; /* Naranja más vivo */
+    --secondary-color: #E65100; /* Naranja oscuro, casi marrón */
+    --accent-color: #FFA726; /* Naranja más suave para énfasis */
+    --text-light: #f4f4f4;
+    --text-dark: #333;
+}
+
+body {
+    /* CORRECCIÓN: Añadir una fuente de fallback por si 'Poppins' no carga */
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: var(--text-dark);
+}
+
+/* Header Estilo App */
+header {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between; /* Separa logo y menú */
+    align-items: center;
+    position: sticky; /* Se queda pegado arriba al bajar */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); /* MEJORA: Sombra un poco más visible */
+}
+
+/* ESTILO DEL LOGO DE IMAGEN - TAMAÑO AJUSTADO A 60px */
+header .logo img {
+    height: 75px; /* Ajusta la altura del logo, puedes cambiarlo */
+    width: auto;
+    display: block;
+}
+
+/* MEJORA: Ocultar el menú de navegación en móvil por defecto.
+   Este selector asume que habrá un menú hamburguesa o un toggle JS/HTML
+   Si la navegación es simple, no es necesario, pero es práctica común. */
+/* nav {
+    
+} */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 400; /* MEJORA: Un poco más de peso para legibilidad */
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent-color); /* MEJORA: Efecto hover sutil */
+}
+
+
+/* Sección Hero (Bienvenida) */
+.hero {
+    text-align: center;
+    padding: 6rem 1rem;
+    /* Degradado de Naranja a Naranja más claro */
+    background: linear-gradient(135deg, var(--primary-color), #FFB74D);
+    color: white;
+    border-bottom-left-radius: 50px; /* Toque moderno curvo */
+    border-bottom-right-radius: 50px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    /* MEJORA: Pequeña sombra de texto para resaltarlo sobre el fondo */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.btn-principal {
+    margin-top: 20px;
+    padding: 12px 30px; /* MEJORA: Un poco más de padding */
+    background-color: var(--accent-color); /* Naranja suave */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600; /* MEJORA: Más énfasis */
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    /* CAMBIO: Sombra para el botón */
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+}
+
+.btn-principal:hover {
+    transform: scale(1.05); /* Efecto de crecimiento */
+    background-color: #ff9f1a; /* MEJORA: Un tono de naranja más profundo al hacer hover */
+}
+
+/* MEJORA: Contenedor principal para evitar repetición de estilos */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem; /* MEJORA: Padding horizontal para que no se pegue a los bordes */
+}
+
+/* #mapa-container ya está definido en la sección de horarios, se mantiene como estaba */
+#mapa-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ESTILOS DE LA SECCIÓN DE INFO Y TARJETAS (#adelas-info) --- */
+.info-section {
+    padding: 3rem 1rem; /* CORRECCIÓN: Usar 1rem para consistencia con .main-container si se usa */
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.info-section h2 {
+    margin-bottom: 2rem;
+    color: var(--secondary-color);
+    font-size: 2rem;
+}
+
+.info-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background-color: white;
+    padding: 1.5rem; /* MEJORA: Un poco más de padding interno */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* MEJORA: Sombra más marcada */
+    flex-basis: calc(50% - 15px);
+    max-width: 450px; /* MEJORA: Aumentar el max-width ligeramente para mejor distribución */
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 5px solid var(--primary-color); /* MEJORA: Toque de color en el borde superior */
+}
+
+.info-card:hover {
+    transform: translateY(-5px); /* Efecto hover sutil */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* MEJORA: Sombra más profunda al hacer hover */
+}
+
+.info-card img {
+    width: 100%;
+    height: 220px; /* MEJORA: Altura un poco más alta */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.company-mision {
+    font-style: italic;
+    color: #666;
+    font-size: 1.1rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Título de la sección del mapa */
+/* Nota: Si tienes un div con clase 'mapa-container' y otro con ID '#mapa-container',
+   es mejor usar el ID para el contenedor principal y la clase para estilos de titulación,
+   o viceversa, pero el ID es más específico. */
+#mapa-container h2 {
+    color: var(--secondary-color);
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.map-subtitle {
+    color: #999;
+    margin-top: -10px;
+    margin-bottom: 25px; /* MEJORA: Más espacio inferior */
+    text-align: center;
+}
+
+/* --- ESTILOS DE LOS HORARIOS --- */
+
+/* Contenedor de las dos tarjetas de ruta principales */
+.ruta-info-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 3rem auto;
+    flex-wrap: wrap;
+    padding: 0 1rem; /* MEJORA: Padding para evitar que se pegue en móvil */
+}
+
+.ruta-card {
+    background-color: white;
+    padding: 25px; /* MEJORA: Más padding */
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    /* CORRECCIÓN: Simplificación del flex-basis para mejor manejo en responsive */
+    flex: 1 1 48%;
+    min-width: 300px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s;
+}
+
+.ruta-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ruta-card h3 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.ruta-color-tag {
+    font-size: 1rem;
+    color: var(--primary-color); /* MEJORA: Usar color primario para el tag */
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Estilo de las Tablas de Horarios */
+.horario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 0.95rem; /* MEJORA: Un poco más grande para legibilidad */
+    /* MEJORA: Añadir la posibilidad de hacer scroll horizontal en móvil si la tabla es ancha */
+    overflow-x: auto; 
+    display: block;
+}
+
+/* CORRECCIÓN: Asegurar que el scroll se aplique al contenedor si es necesario */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Aplicar overflow-x al contenedor si la tabla es muy ancha */
+.ruta-card > .table-responsive { 
+    margin: 15px 0;
+}
+
+.horario-table th,
+.horario-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.horario-table thead tr {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.horario-table tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+.servicio-tag {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-top: 10px;
+    display: block; /* MEJORA: Asegurar que ocupe su propia línea si es necesario */
+}
+
+/* --- ESTILOS PARA EL ACORDEÓN DE HORARIOS --- */
+
+.accordion {
+    margin-top: 30px; /* MEJORA: Más margen superior */
+    border: 1px solid var(--accent-color); /* MEJORA: Borde con color de acento */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem; /* MEJORA: Un poco más grande */
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+    /* CAMBIO: Separador para naranja - Lo eliminé ya que el borde del .accordion ya lo hace */
+    /* border-bottom: 1px solid #FFAB40; */
+}
+
+.accordion-header:hover {
+    /* CAMBIO: Color más oscuro al pasar el ratón */
+    background-color: #E68A00;
+}
+
+/* Icono de flecha */
+.accordion-header i {
+    transition: transform 0.3s ease;
+}
+
+/* Rotar el icono cuando el contenido está activo */
+.accordion-header.active i {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    padding: 0 18px;
+    background-color: white;
+    max-height: 0; /* Inicialmente oculto */
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+/* Ajuste de padding cuando está visible */
+.accordion-content.visible {
+    padding: 18px;
+}
+
+
+/* --- ESTILOS DE LA SECCIÓN DE CONTACTO (#contacto) --- */
+.contacto-section {
+    padding: 3rem 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contacto-section h2 {
+    margin-bottom: 2rem;
+    color: var(--secondary-color);
+}
+
+.contacto-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center; /* MEJORA: Centrar el grid */
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.formulario-container,
+.info-contacto-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* CORRECCIÓN: Ajustar el flex-basis para que sea responsive */
+    flex: 1 1 100%; /* Por defecto, ocupa el 100% en móvil */
+    min-width: 280px;
+}
+
+.formulario-container h3,
+.info-contacto-container h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+/* Estilos del Formulario */
+.contacto-form input[type="text"],
+.contacto-form input[type="email"],
+.contacto-form textarea {
+    width: 100%;
+    padding: 12px; /* MEJORA: Un poco más de padding */
+    margin-bottom: 15px;
+    border: 1px solid #ddd; /* MEJORA: Borde más suave */
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.contacto-form input:focus,
+.contacto-form textarea:focus {
+    border-color: var(--primary-color); /* MEJORA: Resaltar al enfocar */
+    outline: none;
+}
+
+.contacto-form textarea {
+    resize: vertical;
+}
+
+.info-contacto-container address {
+    margin-bottom: 20px;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.info-contacto-container p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.info-contacto-container i {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+/* --- ESTILOS DE LOS CONTROLES DE MAPA --- */
+#map-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap; /* MEJORA: Para que se apilen si la pantalla es muy pequeña */
+}
+
+#map-controls label {
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+}
+
+#map-controls input[type="checkbox"] {
+    margin-right: 5px;
+    accent-color: var(--secondary-color);
+    transform: scale(1.1); /* MEJORA: Checkbox un poco más grande */
+}
+
+/* --- ESTILOS DEL PIE DE PÁGINA (FOOTER) --- */
+
+footer {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 25px 10px; /* MEJORA: Más padding vertical */
+    font-size: 0.9rem;
+    border-top: 5px solid var(--primary-color);
+}
+
+footer .copyright {
+    margin-bottom: 5px;
+    font-weight: 400;
+    opacity: 0.9; /* MEJORA: Un poco más de opacidad */
+}
+
+footer .developer {
+    font-size: 0.8rem;
+    font-weight: 300;
+    margin-top: 5px;
+}
+
+/* --- CONSULTAS DE MEDIOS (MEDIA QUERIES) para Responsive Design --- */
+
+/* MEJORA: Diseño responsivo para tablets y escritorio pequeño */
+@media (min-width: 768px) {
+    /* Contacto Grid - Vuelve al diseño de dos columnas */
+    .formulario-container,
+    .info-contacto-container {
+        flex: 1 1 calc(50% - 15px); /* Divide el espacio casi por la mitad */
+    }
+}
+
+/* MEJORA: Diseño responsivo para escritorio */
+@media (min-width: 1024px) {
+    .hero {
+        padding: 8rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    /* Info Grid - Vuelve al diseño de dos columnas más grandes */
+    .info-card {
+        flex-basis: calc(50% - 15px);
+        max-width: none; /* Quitamos el max-width para que el flex-basis funcione */
+    }
+
+    /* Ruta Grid - Asegurar que las tarjetas estén bien separadas */
+    .ruta-card {
+        flex: 1 1 45%;
+    }
+}
